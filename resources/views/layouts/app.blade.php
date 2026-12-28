@@ -194,10 +194,13 @@ x-init="init()"
             ],
 
             [
-                'route' => 'app.metas.index',
-                'icon'  => '🎯',
-                'label' => 'Metas',
+
+                'route' => 'app.investments.market.index',
+                'icon'  => '📈',
+                'label' => 'Mercado e cotações',
             ],
+
+            
 
         ];
 

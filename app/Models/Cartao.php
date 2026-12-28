@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Builder;
 
 class Cartao extends Model
 {
-    protected $table = 'cartoes';
+    protected $table = 'credit_cards';
 
     protected $fillable = [
         'name',

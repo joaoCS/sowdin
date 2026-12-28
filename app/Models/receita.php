@@ -11,7 +11,7 @@ class Receita extends Model
 
     // Proteção contra mass assignment
     protected $fillable = [
-        'category_id',
+        'category_id', 
         'valor',
         'data',
         'recorrencia',

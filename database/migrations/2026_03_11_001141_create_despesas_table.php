@@ -31,6 +31,7 @@ return new class extends Migration
             $table->enum('status', ['pendente', 'pago', 'vencido'])
                 ->default('pendente');
 
+
             $table->timestamps();
         });
     }

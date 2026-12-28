@@ -13,10 +13,12 @@ use App\Http\Controllers\MetaController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
+Route::middleware(['guest'])->group(function () {
+    Route::get('/', function () {
+        return view('welcome');
+    });
+    
 });
-
 Route::get('/dashboard', function () {
     return redirect()->route('app.dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
@@ -28,7 +30,7 @@ Route::middleware('auth')->group(function () {
 });
 
 require __DIR__ . '/auth.php';
-
+ 
 
 
 /*
@@ -37,11 +39,11 @@ require __DIR__ . '/auth.php';
 |--------------------------------------------------------------------------
 */
 
-Route::get('/login', function () {
+// Route::get('/login', function () {
 
-    return view('auth.login');
+//     return view('auth.login');
 
-})->name('login');
+// })->name('login');
 /*
 |--------------------------------------------------------------------------
 | ROTAS PROTEGIDAS (APP)
@@ -51,7 +53,7 @@ Route::get('/login', function () {
 Route::middleware(['auth'])
     ->prefix('app')
     ->name('app.')
-    ->group(function () {
+    ->group(function () { 
 
         // 📊 DASHBOARD
         Route::get('/dashboard', function () {
@@ -69,6 +71,9 @@ Route::middleware(['auth'])
 
         // 💳 CARTÕES
         Route::resource('cartaos', CartaoController::class)->except(['show']);
+       // Route::get('/app/cartaos',[CartaoController::class, 'index'])->name('cartaos.index');
+
+
         // Investimentos
         Route::resource('investments', InvestmentController::class)->except(['show']);
         // Reservas

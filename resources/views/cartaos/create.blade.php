@@ -65,7 +65,7 @@
                 <input type="number" name="limit" x-model="limit"
                     class="w-full p-3 mt-1 rounded-xl border focus:ring-2 focus:ring-indigo-500">
             </div>
-            <!-- DATA QUE FECHA A FATURA -->
+            <!--  -->DATA QUE FECHA A FATURA
             <div>
                 <label class="text-sm text-gray-600">
                     Dia de Fechamento

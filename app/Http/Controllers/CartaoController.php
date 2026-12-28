@@ -33,14 +33,12 @@ class CartaoController extends Controller
     // SALVAR
     public function store(Request $request)
     {
-       // dd($request);
         $validated = $request->validate([
             'name' => 'required',
             'limit' => 'required|numeric',
             'closing_day' => 'required|date',
             'due_day' => 'required|date',
-            ]);
-            
+        ]);
 
         // valor inicial da fatura
         $validated['valor_fatura'] = 0;

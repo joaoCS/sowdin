@@ -19,7 +19,7 @@ return new class extends Migration
              $table->boolean('recorrencia');
              $table->string('descricao')->nullable();
              $table->boolean('recebido')->default(false);
-             
+            
 
              $table->timestamps();
         });

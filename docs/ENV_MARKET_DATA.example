@@ -1,0 +1,2 @@
+# Adicione ao .env local/produção. Não versionar a chave real.
+BRAPI_TOKEN=

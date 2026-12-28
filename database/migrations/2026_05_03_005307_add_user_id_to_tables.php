@@ -23,7 +23,7 @@ return new class extends Migration
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
         });
 
-        Schema::table('credit_cards', function (Blueprint $table) {
+        Schema::table('cartoes', function (Blueprint $table) {
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
         });
          Schema::table('investments', function (Blueprint $table) {

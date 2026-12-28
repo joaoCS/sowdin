@@ -8,7 +8,7 @@
     <meta name="viewport"
         content="width=device-width, initial-scale=1.0">
 
-    <title>Sowdin • Seu Dinheiro, suas Escolhas, Seu Futuro</title> 
+    <title>Sowdin • Seu Dinheiro, suas Escolhas, Seu Futuro</title>
 
     <!-- TAILWIND -->
     <script src="https://cdn.tailwindcss.com"></script>

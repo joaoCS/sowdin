@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('credit_cards', function (Blueprint $table) {
+        Schema::create('cartoes', function (Blueprint $table) {
             $table->id();
             $table->string('name');
             $table->decimal('limit', 10, 2);
@@ -20,7 +20,7 @@ return new class extends Migration
             $table->decimal('valor_fatura', 10, 2);
 
             $table->timestamps();
-        }); 
+        });
     }
 
     /**
@@ -28,6 +28,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('credit_cards');
+        Schema::dropIfExists('cartoes');
     }
 };

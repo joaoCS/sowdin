@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('wallets', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('investment_wallet_id')->constrained()->cascadeOnDelete();
+    
             $table->string('asset');
             $table->decimal('amount', 12, 2);
             $table->decimal('yield', 5, 2)->nullable();

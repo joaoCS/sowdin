@@ -12,27 +12,31 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('despesas', function (Blueprint $table) {
-            $table->id();
+    $table->id();
 
-            $table->foreignId('category_id')->constrained();
+    $table->foreignId('user_id')
+        ->constrained('users')
+        ->cascadeOnDelete();
 
-            $table->foreignId('credit_card_id')
-                ->nullable()
-                ->constrained('credit_cards');
+    $table->foreignId('category_id')
+        ->constrained('categories');
 
-            $table->decimal('valor', 10, 2);
+    $table->foreignId('credit_card_id')
+        ->nullable();
 
-            $table->date('data');
+    $table->decimal('valor', 10, 2);
+    $table->date('data');
+    $table->string('descricao')->nullable();
+    $table->boolean('recorrencia')->default(false);
 
-            $table->string('descricao')->nullable();
+    $table->enum('status', [
+        'pendente',
+        'pago',
+        'vencido'
+    ])->default('pendente');
 
-            $table->boolean('recorrencia')->default(false);
-
-            $table->enum('status', ['pendente', 'pago', 'vencido'])
-                ->default('pendente');
-
-            $table->timestamps();
-        });
+    $table->timestamps();
+});
     }
 
     /**

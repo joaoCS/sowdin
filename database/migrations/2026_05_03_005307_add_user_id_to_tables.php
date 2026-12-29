@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -6,38 +7,43 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
-        Schema::table('receitas', function (Blueprint $table) {
-            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
-        });
+        $tables = [
+            'receitas',
+            'despesas',
+            'categories',
+            'cartoes',
+            'investments',
+            'milhas',
+            'wallets',
+            'metas',
+            'recorrencias',
+            'investment_transactions',
+            'investment_snapshots',
+        ];
 
-        Schema::table('despesas', function (Blueprint $table) {
-            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
-        });
+        foreach ($tables as $tableName) {
 
-        Schema::table('categories', function (Blueprint $table) {
-            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
-        });
+            if (!Schema::hasTable($tableName)) {
+                continue;
+            }
 
-        Schema::table('cartoes', function (Blueprint $table) {
-            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
-        });
-         Schema::table('investments', function (Blueprint $table) {
-            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
-        });
+            if (Schema::hasColumn($tableName, 'user_id')) {
+                continue;
+            }
+
+            Schema::table($tableName, function (Blueprint $table) {
+                $table->foreignId('user_id')
+                    ->constrained('users')
+                    ->cascadeOnDelete();
+            });
+        }
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
-        Schema::table('tables', function (Blueprint $table) {
-            //
-        });
+        // Migration de regularização de estrutura existente.
+        // Não remover colunas preexistentes automaticamente.
     }
 };

@@ -1,10 +1,24 @@
+
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Models;
 
-use Illuminate\Http\Request;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Builder;
 
-class WalletController extends Controller
+class Wallet extends Model
 {
-    //
+    protected $table = 'wallets';
+
+    protected $fillable = [
+        'investment_wallet_id',
+        'asset',
+        'amount',
+        'yield',
+    ];
+
+    public function investmentWallet()
+    {
+        return $this->belongsTo(InvestmentWallet::class);
+    }
 }

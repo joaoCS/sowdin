@@ -12,6 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('cartoes', function (Blueprint $table) {
+            $table->foreignId('credit_card_id')->nullable()->constrained('cartoes');
+            $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
             $table->id();
             $table->string('name');
             $table->decimal('limit', 10, 2);

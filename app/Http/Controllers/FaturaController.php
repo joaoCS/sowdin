@@ -11,6 +11,8 @@ use Maatwebsite\Excel\Facades\Excel;
 use Smalot\PdfParser\Parser;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use App\Services\XlsCryptoApiDecryptor;
+use GuzzleHttp\Psr7\UploadedFile;
 
 class FaturaController extends Controller
 {
@@ -186,6 +188,15 @@ private function detectarColunas(array $sheet)
         try {
 
             $file = $request->file('file');
+            if($request->has('password')) {
+                // No caso do documento ser um XLS
+                    $service = new XlsCryptoApiDecryptor();
+
+                    $decryptedFilePath = $service->decrypt($file->getPathname(), $request->password);   
+                    
+                    $file = new \Illuminate\Http\UploadedFile($decryptedFilePath, $file->getClientOriginalName(), $file->getClientMimeType(), null, true);
+                    
+            }
 
             if (!$file || !$file->isValid()) {
                 return back()->with(
@@ -598,6 +609,8 @@ private function ehValor($valor)
                 [],
                 $file
             );
+
+           
         } catch (\Throwable $e) {
 
             $mensagem = strtolower(
